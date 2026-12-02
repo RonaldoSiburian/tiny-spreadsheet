@@ -30,8 +30,7 @@ for(const ln of txt.split('\n')){if(!ln)continue;const[rf,s]=ln.split('\t'),[c,r
 if(s[0]==='='){x.f=parse(s.slice(1));ord.push(rf);}
 else x.v=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?+s:s;
 cells[r*32+c]=x;}
-const S=[];
-const get=(c,r)=>{const x=cells[r*32+c];if(!x)return null;if(!x.f||x.v!==undefined)return x.v;if(S.includes(x))throw C;S.push(x);try{x.v=ev(x.f)??null;}catch{x.v=C;}S.pop();return x.v;};
+const get=(c,r)=>{const x=cells[r*32+c];if(!x)return null;if(!x.f||x.v!==undefined)return x.v;if(x.s)throw C;x.s=1;try{x.v=ev(x.f)??null;}catch{x.v=C;}delete x.s;return x.v;};
 const fin=x=>isFinite(x)?x:U;
 const num=v=>{if(typeof v!=='string')return v===null?0:err(v)?v:+v;const m=NT.exec(v);return m?m[2]?+m[1]/100:+m[1]:V;};
 const str=v=>typeof v==='number'?String(Number(v.toPrecision(15))):typeof v==='string'?v:v===null?'':err(v)?v:v?'TRUE':'FALSE';
