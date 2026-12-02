@@ -26,7 +26,7 @@ return cmp();
 const NT=/^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 function solve(txt){
 const cells={},ord=[];
-for(const ln of txt.split('\n')){if(!ln)continue;const[rf,s]=ln.split('\t'),[c,r]=rc(rf),x={};
+for(const ln of txt.split(/\r?\n/)){if(!ln)continue;const[rf,s]=ln.split('\t'),[c,r]=rc(rf),x={};
 if(s[0]==='='){x.f=parse(s.slice(1));ord.push(rf);}
 else x.v=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?+s:s;
 cells[r*32+c]=x;}
